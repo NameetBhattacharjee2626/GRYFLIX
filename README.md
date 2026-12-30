@@ -28,6 +28,3 @@ A custom **Netflix-style** tribute website themed in **Gryffindor crimson & gold
    - `catalog` — swap photos, videos, titles, and inside jokes for each row
    - `restrictedSection.secretDate` — your secret date (accepts `DD/MM/YYYY`, `DD-MM-YYYY`, or `DDMMYYYY` automatically — demo default is `14/02/2024`)
    - `restrictedSection.videoMessage.src` — set to `"media/secret-message.mp4"`
-
-3. **Preview:** Just double-click `index.html` (or drag the folder onto [Netlify Drop](https://app.netlify.com/drop) to share it as a live link!). Use the **Replay Opening** button in the footer anytime to test the sealed letter and profile screen again.
-# gryffindor-flix
