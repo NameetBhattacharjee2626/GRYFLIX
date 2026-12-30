@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRYFFLIX — Gryffindor Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="intro-locked">
+  <!-- Subtle cinematic film grain -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       STAGE 1: OPENING — SEALED LETTER WITH HER NAME
+       ══════════════════════════════════════════════════════════════════════ -->
+  <section class="intro-screen letter-screen" id="letterScreen" aria-label="Sealed Letter Opening">
+    <div class="candle-glow candle-left" aria-hidden="true"></div>
+    <div class="candle-glow candle-right" aria-hidden="true"></div>
+    <div class="ambient-sparks" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="letter-stage">
+      <p class="intro-kicker" id="openingEyebrow">PRIVATE OWL POST · HOGWARTS EXPRESS</p>
+
+      <div class="envelope-wrap" id="envelopeBtn">
+        <div class="envelope">
+          <div class="envelope-back"></div>
+
+          <!-- Parchment card that slides upward on open -->
+          <div class="envelope-paper">
+            <span class="paper-mini-crest">⚡</span>
+            <p class="paper-heading" id="paperHeading">You've got a spellbinding delivery.</p>
+            <p class="paper-sub" id="paperSubtext">A collection of us, saved in crimson and gold.</p>
+          </div>
+
+          <!-- Side & bottom envelope folds -->
+          <div class="envelope-pocket"></div>
+
+          <!-- Top animated triangular flap -->
+          <div class="envelope-flap"></div>
+
+          <!-- Recipient address on front of envelope -->
+          <div class="envelope-address">
+            <span class="address-prefix" id="addressPrefix">To</span>
+            <h1 class="address-name" id="envelopeRecipient">My Favorite Witch</h1>
+          </div>
+
+          <!-- Interactive crimson-and-gold wax seal -->
+          <button class="envelope-seal" id="waxSealBtn" type="button" aria-label="Break wax seal">
+            <span id="waxStampLetter">G</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="tap-hint" id="tapSealHint">
+        <span class="tap-pulse"></span>
+        <span id="tapSealText">Tap the seal to open</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       STAGE 2: PROFILE SCREEN — "WHO DARES TO ENTER?"
+       ══════════════════════════════════════════════════════════════════════ -->
+  <section class="intro-screen profile-screen" id="profileScreen" aria-label="Profile Selection" hidden>
+    <div class="candle-glow candle-center" aria-hidden="true"></div>
+
+    <div class="profile-brand">
+      <span class="brand-crest" aria-hidden="true">
+        <svg viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 2L33 8V20.5C33 30.2 26.4 36.8 18 40C9.6 36.8 3 30.2 3 20.5V8L18 2Z" fill="#8C0D12" stroke="#F0C75E" stroke-width="2" />
+          <path d="M19.5 10L12.5 21.5H18L16.5 31L24 19H18.4L19.5 10Z" fill="#F4CE6A" />
+        </svg>
+      </span>
+      <span class="brand-wordmark" id="profileWordmark">GRYFFLIX</span>
+    </div>
+
+    <div class="profile-content">
+      <h2 class="profile-title" id="profileTitle">Who dares to enter?</h2>
+      <p class="profile-subtitle" id="profileSubtitle">Only one wizard has clearance tonight.</p>
+
+      <button class="profile-card" id="enterProfileBtn" type="button">
+        <div class="profile-avatar-frame">
+          <img id="profileAvatarImg" src="media/hero-common-room.jpg" alt="" />
+          <div class="profile-avatar-ring"></div>
+          <span class="profile-house-pill" id="profileHousePill">GRYFFINDOR</span>
+        </div>
+        <span class="profile-name" id="profileName">My Love</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       STAGE 3: MAIN NETFLIX EXPERIENCE
+       ══════════════════════════════════════════════════════════════════════ -->
+  <div class="app-shell" id="appShell" hidden>
+    <!-- Top Navigation Bar -->
+    <header class="navbar" id="navbar">
+      <div class="navbar-left">
+        <a href="#top" class="brand" id="brandLink" aria-label="Home">
+          <span class="brand-crest" aria-hidden="true">
+            <svg viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M18 2L33 8V20.5C33 30.2 26.4 36.8 18 40C9.6 36.8 3 30.2 3 20.5V8L18 2Z"
+                fill="url(#crestFill)"
+                stroke="#F0C75E"
+                stroke-width="2"
+              />
+              <path d="M18 6L28.5 10.2V19.8C28.5 27 23.6 32.1 18 34.7C12.4 32.1 7.5 27 7.5 19.8V10.2L18 6Z" fill="rgba(14,10,11,0.35)" />
+              <path d="M19.5 10L12.5 21.5H18L16.5 31L24 19H18.4L19.5 10Z" fill="#F4CE6A" />
+              <defs>
+                <linearGradient id="crestFill" x1="3" y1="2" x2="33" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#AE0001" />
+                  <stop offset="1" stop-color="#5E080B" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-wordmark" id="brandWordmark">GRYFFLIX</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+          <button class="nav-link active" data-view="home">Home</button>
+          <button class="nav-link" data-view="first-spells">First Spells</button>
+          <button class="nav-link" data-view="photos">Memories</button>
+          <button class="nav-link" data-view="jokes">Funny Moment</button>
+          <button class="nav-link" data-view="mylist">
+            My List
+            <span class="nav-count" id="myListCount" hidden>0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="navbar-right">
+        <div class="search-box" id="searchBox">
+          <button class="icon-btn" id="searchToggle" aria-label="Search memories and videos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20L16.2 16.2" stroke-linecap="round" />
+            </svg>
+          </button>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search moments, jokes, photos..."
+            aria-label="Search moments, jokes, and photos"
+          />
+          <button class="search-clear" id="searchClear" aria-label="Clear search" hidden>&times;</button>
+        </div>
+
+        <button class="house-avatar" id="restrictedJumpBtn" title="Jump to Restricted Section">
+          <span id="recipientInitial">H</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="top">
+      <!-- Candlelit Gold Hero Banner -->
+      <section class="hero" id="heroSection">
+        <div class="hero-media" id="heroMedia">
+          <img id="heroBackdrop" src="" alt="" />
+          <video id="heroVideo" playsinline muted loop hidden></video>
+        </div>
+
+        <!-- Warm flickering candlelight vignette -->
+        <div class="hero-candle-flicker" aria-hidden="true"></div>
+
+        <!-- Subtle floating golden embers -->
+        <div class="hero-embers" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="hero-vignette"></div>
+
+        <div class="hero-content">
+          <div class="hero-eyebrow" id="heroEyebrow">
+            <span class="eyebrow-badge">G</span>
+            <span id="heroEyebrowText">GRYFFINDOR ORIGINAL</span>
+          </div>
+
+          <h1 class="hero-title gold-title" id="heroTitle"></h1>
+
+          <div class="hero-meta" id="heroMeta"></div>
+
+          <p class="hero-synopsis" id="heroSynopsis"></p>
+
+          <div class="hero-actions">
+            <button class="btn btn-play" id="heroPlayBtn">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.97-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
+              </svg>
+              <span>Play</span>
+            </button>
+
+            <button class="btn btn-info" id="heroInfoBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v5" stroke-linecap="round" />
+                <circle cx="12" cy="7.5" r="0.9" fill="currentColor" stroke="none" />
+              </svg>
+              <span>More Info</span>
+            </button>
+
+            <button class="btn-circle-hero" id="heroListBtn" title="Add to My List" aria-label="Toggle My List">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="hero-mute-btn" id="heroMuteBtn" aria-label="Toggle hero video sound" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path d="M22 9l-6 6M16 9l6 6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </section>
+
+      <!-- 3 Custom Rows Container -->
+      <section class="rows-container" id="rowsContainer"></section>
+
+      <!-- ── FINALE: LOCKED "RESTRICTED SECTION" ────────────────────────── -->
+      <section class="restricted-section" id="restrictedSection" aria-label="Restricted Section Finale">
+        <div class="restricted-card" id="restrictedCard">
+          <div class="restricted-glow" aria-hidden="true"></div>
+
+          <!-- Locked State -->
+          <div class="restricted-state" id="restrictedLockedView">
+            <div class="restricted-lock-icon" id="restrictedLockIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke-linecap="round" />
+                <circle cx="12" cy="16" r="1.3" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
+
+            <p class="restricted-eyebrow" id="restrictedEyebrow">FINALE · AUTHORIZED ACCESS ONLY</p>
+            <h2 class="restricted-title gold-title" id="restrictedTitle">The Restricted Section</h2>
+            <p class="restricted-desc" id="restrictedDesc"></p>
+
+            <form class="restricted-form" id="restrictedForm" autocomplete="off">
+              <input
+                type="text"
+                id="restrictedDateInput"
+                class="restricted-input"
+                placeholder="DD / MM / YYYY"
+                aria-label="Enter the special date"
+              />
+              <button type="submit" class="btn btn-gold" id="restrictedUnlockBtn">
+                Unlock
+              </button>
+            </form>
+
+            <p class="restricted-feedback" id="restrictedFeedback" role="alert"></p>
+            <p class="restricted-hint" id="restrictedHint"></p>
+          </div>
+
+          <!-- Unlocked State -->
+          <div class="restricted-state restricted-unlocked" id="restrictedUnlockedView" hidden>
+            <div class="restricted-lock-icon unlocked" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 7.6-1.7" stroke-linecap="round" />
+                <circle cx="12" cy="16" r="1.3" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
+
+            <p class="restricted-eyebrow">ACCESS GRANTED</p>
+            <h2 class="restricted-title gold-title" id="restrictedUnlockedTitle">Mischief Unlocked</h2>
+            <p class="restricted-desc" id="restrictedUnlockedMsg"></p>
+
+            <div class="restricted-actions">
+              <button class="btn btn-play" id="restrictedPlayBtn">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.97-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
+                </svg>
+                <span>Play Video Message</span>
+              </button>
+              <button class="btn-text-back" id="restrictedRelockBtn" type="button">Lock Again</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filtered / Search Results Grid View -->
+      <section class="grid-view" id="gridView" hidden>
+        <div class="grid-view-header">
+          <div>
+            <p class="grid-eyebrow" id="gridEyebrow">COLLECTION</p>
+            <h2 class="grid-title" id="gridTitle">All Moments</h2>
+          </div>
+          <button class="btn-text-back" id="clearFilterBtn">← Back to Home</button>
+        </div>
+        <div class="catalog-grid" id="catalogGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <p class="empty-state-title">No spells matched your search</p>
+          <p class="empty-state-sub">Try another title, episode name, or add favorites to My List.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Gryffindor Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <span class="footer-crest" aria-hidden="true">⚡</span>
+          <p id="footerQuote">I solemnly swear that this page was made with all my heart.</p>
+        </div>
+        <button class="footer-secret-btn" id="replayIntroBtn">Replay Opening</button>
+      </div>
+      <p class="footer-copy" id="footerCopy"></p>
+    </footer>
+  </div>
+
+  <!-- Detail Modal & Episodes Drawer -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="modal-hero">
+        <img id="modalBackdrop" src="" alt="" />
+        <video id="modalPreviewVideo" playsinline muted loop hidden></video>
+        <div class="modal-hero-fade"></div>
+
+        <div class="modal-hero-content">
+          <div class="modal-badge-row" id="modalBadgeRow"></div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <div class="modal-actions">
+            <button class="btn btn-play" id="modalPlayBtn">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.97-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
+              </svg>
+              <span id="modalPlayLabel">Play</span>
+            </button>
+
+            <button class="btn-icon-round" id="modalListBtn" title="Add to My List" aria-label="Toggle My List">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+              </svg>
+            </button>
+
+            <button class="btn-icon-round" id="modalLikeBtn" title="Love this" aria-label="Toggle Like">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20.4l-1.45-1.32C5.4 14.36 2 11.28 2 7.5A4.5 4.5 0 0 1 6.5 3c1.74 0 3.41.81 4.5 2.09A5.99 5.99 0 0 1 15.5 3 4.5 4.5 0 0 1 20 7.5c0 3.78-3.4 6.86-8.55 11.54L12 20.4z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-info-grid">
+          <div class="modal-info-left">
+            <div class="modal-meta-line" id="modalMetaLine"></div>
+            <p class="modal-description" id="modalDescription"></p>
+          </div>
+          <div class="modal-info-right" id="modalSideMeta"></div>
+        </div>
+
+        <div class="episodes-section" id="episodesSection">
+          <div class="episodes-header">
+            <h3>Episodes &amp; Memories</h3>
+            <div class="season-select-wrap" id="seasonSelectWrap">
+              <select id="seasonSelect" class="season-select" aria-label="Select season"></select>
+            </div>
+          </div>
+          <div class="episodes-list" id="episodesList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Theatre Player -->
+  <div class="player-overlay" id="playerOverlay" role="dialog" aria-modal="true" hidden>
+    <div class="player-top-bar" id="playerTopBar">
+      <button class="player-back-btn" id="playerCloseBtn" aria-label="Exit player">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="player-heading">
+          <span class="player-series" id="playerSeriesTitle"></span>
+          <span class="player-episode" id="playerEpisodeTitle"></span>
+        </div>
+      </button>
+
+      <div class="player-top-actions">
+        <button class="player-chip-btn" id="playerAutoplayBtn" title="Toggle photo slideshow auto-advance">
+          Autoplay: <strong id="autoplayLabel">On</strong>
+        </button>
+        <button class="player-chip-btn" id="playerEpisodesToggle">Episodes</button>
+      </div>
+    </div>
+
+    <div class="player-stage" id="playerStage">
+      <video id="playerVideo" playsinline preload="metadata" hidden></video>
+
+      <div class="player-photo-wrap" id="playerPhotoWrap" hidden>
+        <img id="playerPhoto" src="" alt="" />
+        <div class="player-photo-caption" id="playerPhotoCaption">
+          <span class="caption-date" id="captionDate"></span>
+          <h3 id="captionTitle"></h3>
+          <p id="captionDesc"></p>
+        </div>
+      </div>
+
+      <div class="player-missing" id="playerMissing" hidden>
+        <div class="missing-card">
+          <span class="missing-icon">🎬</span>
+          <h3 id="missingTitle">Ready for Your Video!</h3>
+          <p id="missingText"></p>
+        </div>
+      </div>
+
+      <button class="player-nav player-prev" id="playerPrevBtn" aria-label="Previous episode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <button class="player-nav player-next" id="playerNextBtn" aria-label="Next episode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="player-controls" id="playerControls">
+      <div class="progress-wrap" id="progressWrap" role="slider" aria-label="Playback progress" tabindex="0">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+          <div class="progress-thumb" id="progressThumb"></div>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="controls-left">
+          <button class="ctrl-btn" id="ctrlPlayPause" aria-label="Play or pause">
+            <svg id="iconPlay" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.97-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
+            </svg>
+            <svg id="iconPause" viewBox="0 0 24 24" fill="currentColor" hidden>
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg>
+          </button>
+
+          <button class="ctrl-btn video-only" id="ctrlBack10" title="Back 10 seconds" aria-label="Rewind 10 seconds">
+            <span class="ctrl-badge">-10</span>
+          </button>
+          <button class="ctrl-btn video-only" id="ctrlFwd10" title="Forward 10 seconds" aria-label="Forward 10 seconds">
+            <span class="ctrl-badge">+10</span>
+          </button>
+
+          <button class="ctrl-btn video-only" id="ctrlMute" aria-label="Mute or unmute">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+        </div>
+
+        <div class="controls-right">
+          <select class="speed-select video-only" id="speedSelect" aria-label="Playback speed">
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+          </select>
+
+          <button class="ctrl-btn" id="ctrlFullscreen" aria-label="Toggle fullscreen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="player-drawer" id="playerDrawer" hidden>
+      <div class="drawer-header">
+        <h4>Up Next · Episodes</h4>
+        <button class="modal-close-sm" id="drawerCloseBtn" aria-label="Close episode drawer">&times;</button>
+      </div>
+      <div class="drawer-list" id="drawerList"></div>
+    </aside>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
